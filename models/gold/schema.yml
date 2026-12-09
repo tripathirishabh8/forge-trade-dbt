@@ -1,0 +1,56 @@
+version: 2
+
+models:
+  - name: dim_billback
+    description: "Billback dimension with NONE unknown member"
+    columns:
+      - name: BILLBACK_KEY
+        tests: [not_null, unique]
+      - name: IS_APPROVED_IND
+        tests: [not_null]
+
+  - name: dim_trade_program
+    description: "Trade program dimension with NONE unknown member"
+    columns:
+      - name: TRADE_PROGRAM_KEY
+        tests: [not_null, unique]
+
+  - name: dim_trade_plan_to
+    description: "Plan-to distributor dimension with NONE unknown member"
+    columns:
+      - name: TRADE_PLAN_TO_KEY
+        tests: [not_null, unique]
+
+  - name: dim_trade_operator
+    description: "Trade operator dimension with NONE unknown member"
+    columns:
+      - name: TRADE_OPERATOR_KEY
+        tests: [not_null, unique]
+
+  - name: fact_billback_payable
+    description: "Billback payable fact table"
+    columns:
+      - name: BILLBACK_KEY
+        tests: [not_null]
+      - name: F_BB_APPROVED_AMT
+        tests: [not_null]
+
+  - name: fact_billback_detail
+    description: "Billback detail fact table"
+    columns:
+      - name: BILLBACK_DETAIL_KEY
+        tests: [not_null, unique]
+
+  - name: bridge_trade_program_operator
+    description: "Many-to-many bridge between programs and operators"
+    columns:
+      - name: TRADE_PROGRAM_KEY
+        tests: [not_null]
+      - name: TRADE_OPERATOR_KEY
+        tests: [not_null]
+
+  - name: fact_trade_program_component
+    description: "Program component fact table"
+    columns:
+      - name: TRADE_PROGRAM_KEY
+        tests: [not_null]

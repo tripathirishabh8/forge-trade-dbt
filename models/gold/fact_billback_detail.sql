@@ -1,0 +1,20 @@
+{{
+    config(
+        materialized = 'table',
+        schema = 'TRADE',
+        alias = 'FACT_BILLBACK_DETAIL'
+    )
+}}
+
+SELECT
+    BILLBACK_DETAIL_KEY,
+    BILLBACK_KEY,
+    TRADE_PROGRAM_KEY,
+    TRADE_PLAN_TO_KEY,
+    PROGRAM_NUMBER,
+    PRODUCT_NUMBER,
+    COALESCE(DISCOUNT_TYPE_CD, 'UNKNOWN') AS DISCOUNT_TYPE_CD,
+    COALESCE(F_BB_APPROVED_AMT, 0)        AS F_BB_APPROVED_AMT,
+    A_DATASOURCE_ID
+FROM {{ source('trade_staging', 'STG_CSV__BILLBACK_DETAIL') }}
+WHERE A_IS_CURRENT = 1

@@ -1,0 +1,23 @@
+{{
+    config(
+        materialized = 'table',
+        schema = 'TRADE',
+        alias = 'FACT_BILLBACK_PAYABLE'
+    )
+}}
+
+SELECT
+    BILLBACK_KEY,
+    TRADE_PROGRAM_KEY,
+    BB_APPROVED_DATE,
+    COALESCE(F_BB_CNT, 0)            AS F_BB_CNT,
+    COALESCE(F_CHECK_BB_CNT, 0)      AS F_CHECK_BB_CNT,
+    COALESCE(F_DED_BB_CNT, 0)        AS F_DED_BB_CNT,
+    COALESCE(F_OPER_DEV_BB_CNT, 0)   AS F_OPER_DEV_BB_CNT,
+    COALESCE(F_DIST_TRADE_BB_CNT, 0) AS F_DIST_TRADE_BB_CNT,
+    COALESCE(F_PTO_BB_CNT, 0)        AS F_PTO_BB_CNT,
+    COALESCE(F_PTD_BB_CNT, 0)        AS F_PTD_BB_CNT,
+    COALESCE(F_BB_APPROVED_AMT, 0)   AS F_BB_APPROVED_AMT,
+    A_DATASOURCE_ID
+FROM {{ source('trade_staging', 'STG_CSV__BILLBACK_PAYABLE') }}
+WHERE A_IS_CURRENT = 1

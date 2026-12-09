@@ -1,0 +1,25 @@
+{{
+    config(
+        materialized = 'table',
+        schema = 'TRADE',
+        alias = 'DIM_TRADE_OPERATOR'
+    )
+}}
+
+SELECT
+    'NONE'::VARCHAR  AS TRADE_OPERATOR_KEY,
+    'NONE'::VARCHAR  AS OPERATOR_ID,
+    'NONE'::VARCHAR  AS OPERATOR_NM,
+    'NONE'::VARCHAR  AS OPERATOR_TYPE_DESC,
+    'NONE'::VARCHAR  AS A_DATASOURCE_ID
+
+UNION ALL
+
+SELECT
+    TRADE_OPERATOR_KEY,
+    OPERATOR_ID,
+    OPERATOR_NM,
+    OPERATOR_TYPE_DESC,
+    A_DATASOURCE_ID
+FROM {{ source('trade_staging', 'STG_CSV__TRADE_OPERATOR') }}
+WHERE A_IS_CURRENT = 1

@@ -1,0 +1,25 @@
+version: 2
+
+sources:
+  - name: trade_staging
+    database: FORGE_TRADE_ANALYTICS
+    schema: TRADE_STAGING
+    tables:
+      - name: INT_TRADE__BILLBACK
+        description: "Cleansed billback records, current only"
+      - name: INT_TRADE__PLAN_TO
+        description: "Cleansed plan-to distributor records"
+      - name: INT_TRADE__PROGRAM
+        description: "Cleansed trade program records with days_to_expiry"
+      - name: INT_TRADE__PROGRAM_COMPONENT
+        description: "Cleansed program component records"
+      - name: STG_CSV__TRADE_OPERATOR
+        description: "Raw operator records from stage"
+      - name: STG_CSV__PROGRAM_OPERATOR
+        description: "Raw program-operator bridge from stage"
+      - name: STG_CSV__BILLBACK_PAYABLE
+        description: "Raw billback payable facts from stage"
+      - name: STG_CSV__BILLBACK_DETAIL
+        description: "Raw billback detail facts from stage"
+      - name: STG_CSV__PROGRAM_COMPONENT
+        description: "Raw program component facts from stage"

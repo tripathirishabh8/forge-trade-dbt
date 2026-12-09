@@ -1,0 +1,22 @@
+name: forge_trade
+version: '1.0.0'
+config-version: 2
+
+profile: forge_trade
+
+model-paths: ["models"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+
+target-path: "target"
+clean-targets: ["target", "dbt_packages"]
+
+models:
+  forge_trade:
+    gold:
+      +schema: TRADE
+      +materialized: table
+    semantic:
+      +schema: TRADE_SEMANTIC
+      +materialized: view
