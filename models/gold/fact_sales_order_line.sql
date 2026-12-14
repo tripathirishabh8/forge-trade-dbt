@@ -15,4 +15,4 @@ select
     datediff('day', l.order_date, l.shipped_date)    as days_order_to_ship,
     datediff('day', l.requested_date, l.shipped_date) as days_late
 from {{ ref('sales_order_lines') }} l
-left join {{ ref('udc_order_status') }} s on s.status_code = l.last_status
+left join {{ ref('udc_order_status') }} s on s.status_code::varchar = l.last_status

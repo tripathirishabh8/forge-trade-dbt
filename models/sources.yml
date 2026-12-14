@@ -23,3 +23,25 @@ sources:
         description: "Raw billback detail facts from stage"
       - name: STG_CSV__PROGRAM_COMPONENT
         description: "Raw program component facts from stage"
+      
+  - name: google_drive
+    database: "{{ var('bronze_database') }}"
+    schema: "{{ var('bronze_schema') }}"
+    loaded_at_field: _fivetran_synced
+    freshness: {warn_after: {count: 12, period: hour}, error_after: {count: 36, period: hour}}
+    tables:
+      - name: F_4101   # Item Master
+      - name: F_4102   # Item Branch
+      - name: F_0101   # Address Book
+        freshness: {warn_after: {count: 24, period: hour}, error_after: {count: 72, period: hour}}
+      - name: F_0116   # Address by Date
+        freshness: {warn_after: {count: 24, period: hour}, error_after: {count: 72, period: hour}}
+      - name: F_03012  # Customer Master
+        freshness: {warn_after: {count: 24, period: hour}, error_after: {count: 72, period: hour}}
+      - name: F_4201   # Sales Order Header
+        freshness: {warn_after: {count: 6, period: hour}, error_after: {count: 24, period: hour}}
+      - name: F_4211   # Sales Order Detail
+        freshness: {warn_after: {count: 6, period: hour}, error_after: {count: 24, period: hour}}
+      - name: F_03_B_11  # Customer Ledger
+        freshness: {warn_after: {count: 6, period: hour}, error_after: {count: 24, period: hour}}
+  

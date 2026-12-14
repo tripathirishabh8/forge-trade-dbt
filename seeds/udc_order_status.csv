@@ -1,0 +1,6 @@
+status_code,description
+520,Order entered
+540,Shipment confirmed
+560,Ready to invoice
+580,Invoiced
+999,Closed

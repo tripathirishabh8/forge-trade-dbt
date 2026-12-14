@@ -13,7 +13,12 @@ target-path: "target"
 clean-targets: ["target", "dbt_packages"]
 
 vars:
-  bronze_database: ACME_MOCK   # change if Fivetran lands in another database
+  bronze_database: FIVETRAN_DB   # where Fivetran loads (its Snowflake destination database)
+  bronze_schema: GOOGLE_DRIVE    # the Google Drive connector's schema; one connector holds all the JDE tables
+
+# Run metadata (invocations, models, tests, sources, exposures) is written to AUDIT_DB by the dbt_artifacts package.
+on-run-end:
+  - "{{ dbt_artifacts.upload_results(results) }}"
 
 models:
   forge_trade:
@@ -23,3 +28,23 @@ models:
     semantic:
       +schema: TRADE_SEMANTIC
       +materialized: view
+  dbt_artifacts:
+    +database: AUDIT_DB       # needs 03_audit_db.sql run first (database, schema, grants)
+    +schema: DBT_ARTIFACTS    # exact name, see macros/generate_schema_name.sql
+    staging:
+      +database: AUDIT_DB
+      +schema: DBT_ARTIFACTS
+  aiops_dw_db:
+    silver:
+      +materialized: view
+      +database: AIOPS_DW_DB
+      +schema: SILVER
+    gold:
+      +materialized: table
+      +database: AIOPS_DW_DB
+      +schema: GOLD
+
+seeds:
+  aiops_dw_db:
+    +database: AIOPS_DW_DB
+    +schema: REFERENCE
