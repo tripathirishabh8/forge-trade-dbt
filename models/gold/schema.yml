@@ -54,3 +54,44 @@ models:
     columns:
       - name: TRADE_PROGRAM_KEY
         tests: [not_null]
+
+models:
+  - name: fact_orders
+    columns:
+      - name: order_id
+        tests: [unique, not_null]
+      - name: customer_id
+        tests:
+          - not_null
+          - relationships: {to: ref('dim_customer'), field: customer_id}
+  - name: dim_customer
+    columns:
+      - name: customer_id
+        tests: [unique, not_null]
+  - name: dim_product
+    columns:
+      - name: product_id
+        tests: [unique, not_null]
+  - name: dim_supplier
+    columns:
+      - name: supplier_id
+        tests: [unique, not_null]
+  - name: fact_production
+    columns:
+      - name: batch_id
+        tests: [unique, not_null]
+      - name: supplier_id
+        tests:
+          - relationships: {to: ref('dim_supplier'), field: supplier_id}
+  - name: fact_shipments
+    columns:
+      - name: shipment_id
+        tests: [unique, not_null]
+  - name: fact_returns
+    columns:
+      - name: return_id
+        tests: [unique, not_null]
+  - name: dim_promotion
+    columns:
+      - name: promo_id
+        tests: [unique, not_null]

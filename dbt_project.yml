@@ -12,6 +12,9 @@ macro-paths: ["macros"]
 target-path: "target"
 clean-targets: ["target", "dbt_packages"]
 
+vars:
+  bronze_database: ACME_MOCK   # change if Fivetran lands in another database
+
 models:
   forge_trade:
     gold:
