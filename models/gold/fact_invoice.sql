@@ -1,3 +1,8 @@
+{{
+    config(
+        materialized = 'table'
+    )
+}}
 select
     i.invoice_number,
     i.order_number,

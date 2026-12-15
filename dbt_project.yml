@@ -21,30 +21,32 @@ on-run-end:
   - "{{ dbt_artifacts.upload_results(results) }}"
 
 models:
+  # Keys under models: / seeds: must equal this project's `name:` (forge_trade).
+  # Two groups share this project:
+  #   1. Platform-ops models (JDE sales): built in AIOPS_DW_DB, listed explicitly below.
+  #   2. Existing forge_trade models (trade programs, billbacks): NOT configured here. Each sets its own schema/alias in its
+  #      file and builds in the connection's default database as before, so they are not touched.
   forge_trade:
-    gold:
-      +schema: TRADE
-      +materialized: table
-    semantic:
-      +schema: TRADE_SEMANTIC
+    silver:                       # all Silver models are platform-ops
       +materialized: view
+      +database: AIOPS_DW_DB
+      +schema: SILVER
+    gold:
+      dim_item:              {+database: AIOPS_DW_DB, +schema: GOLD}
+      dim_customer:          {+database: AIOPS_DW_DB, +schema: GOLD}
+      dim_ship_to:           {+database: AIOPS_DW_DB, +schema: GOLD}
+      fact_invoice:          {+database: AIOPS_DW_DB, +schema: GOLD}
+      fact_sales_order_line: {+database: AIOPS_DW_DB, +schema: GOLD}
+    semantic:
+      sv_sales_analytics:    {+database: AIOPS_DW_DB, +schema: SEMANTIC}
   dbt_artifacts:
     +database: AUDIT_DB       # needs 03_audit_db.sql run first (database, schema, grants)
     +schema: DBT_ARTIFACTS    # exact name, see macros/generate_schema_name.sql
     staging:
       +database: AUDIT_DB
       +schema: DBT_ARTIFACTS
-  aiops_dw_db:
-    silver:
-      +materialized: view
-      +database: AIOPS_DW_DB
-      +schema: SILVER
-    gold:
-      +materialized: table
-      +database: AIOPS_DW_DB
-      +schema: GOLD
 
 seeds:
-  aiops_dw_db:
+  forge_trade:
     +database: AIOPS_DW_DB
     +schema: REFERENCE

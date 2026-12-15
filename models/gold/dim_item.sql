@@ -1,3 +1,8 @@
+{{
+    config(
+        materialized = 'table'
+    )
+}}
 select
     i.item_id,
     i.item_number,

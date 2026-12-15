@@ -1,4 +1,9 @@
 -- Ship-to locations: Address Book rows that hang under a sold-to customer.
+{{
+    config(
+        materialized = 'table'
+    )
+}}
 select
     s.address_number         as ship_to_id,
     s.name                   as ship_to_name,

@@ -1,4 +1,9 @@
 -- Sold-to customers: Address Book rows with no parent, plus the customer master.
+{{
+    config(
+        materialized = 'table'
+    )
+}}
 select
     a.address_number   as customer_id,
     a.name             as customer_name,

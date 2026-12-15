@@ -1,3 +1,8 @@
+{{
+    config(
+        materialized = 'table'
+    )
+}}
 select
     l.order_number || '-' || l.order_type || '-' || l.line_id as order_line_key,
     l.order_number, l.order_type, l.line_id,
